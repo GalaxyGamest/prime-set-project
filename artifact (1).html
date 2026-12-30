@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تشخیص عدد اول پیشرفته</title>
+    <style>
+        /* CSS - استایل‌دهی */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            width: 400px;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 { color: #2c3e50; margin-bottom: 1.5rem; }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+        }
+
+        input:focus { border-color: #b21f1f; }
+
+        button {
+            margin-top: 1.2rem;
+            width: 88%;
+            padding: 12px;
+            background: #b21f1f;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover { background: #8e1818; }
+
+        #result {
+            margin-top: 1.5rem;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .prime { color: #2e7d32; font-weight: bold; }
+        .not-prime { color: #c62828; font-weight: bold; }
+        .reason { color: #555; font-size: 0.95rem; font-weight: normal; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>بررسی عدد اول</h2>
+        <input type="number" id="numberInput" placeholder="عدد را وارد کنید...">
+        <button onclick="checkPrime()">بررسی دقیق</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function checkPrime() {
+            const input = document.getElementById('numberInput');
+            const resultDiv = document.getElementById('result');
+            const num = parseInt(input.value);
+
+            resultDiv.innerHTML = "";
+            resultDiv.className = "";
+
+            if (isNaN(num)) {
+                resultDiv.innerHTML = "لطفاً یک عدد وارد کنید";
+                resultDiv.className = "not-prime";
+                return;
+            }
+
+            if (num <= 1) {
+                resultDiv.innerHTML = `<span class="not-prime">${num} عدد اول نیست.</span>`;
+                resultDiv.innerHTML += `<span class="reason">اعداد اول باید بزرگتر از ۱ باشند.</span>`;
+                return;
+            }
+
+            let divisor = null;
+            let isPrime = true;
+
+            // بررسی بخش‌پذیری
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) {
+                    isPrime = false;
+                    divisor = i; // ذخیره اولین مقسوم‌علیه پیدا شده
+                    break;
+                }
+            }
+
+            if (isPrime) {
+                resultDiv.innerHTML = `<span class="prime">🎉 بله! ${num} یک عدد اول است.</span>`;
+            } else {
+                resultDiv.innerHTML = `<span class="not-prime">❌ خیر، ${num} عدد اول نیست.</span>`;
+                // نمایش دلیل (مثلاً: چون بر 5 بخش پذیر است)
+                resultDiv.innerHTML += `<span class="reason">چون بر ${divisor} بخش‌پذیر است.</span>`;
+            }
+        }
+
+        // قابلیت استفاده از دکمه Enter
+        document.getElementById('numberInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkPrime();
+        });
+    </script>
+
+</body>
+</html>
